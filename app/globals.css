@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Dark mode is class-based (next-themes sets .dark on <html>). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ----------------------------------------------------------------
+   ZeroPlate design tokens
+   Deep green = trust / food safety. Saffron = appetite / action.
+   All pairs below meet WCAG AA for body text.
+   ---------------------------------------------------------------- */
+:root {
+  --background: #fbfaf6;      /* warm off-white */
+  --foreground: #14231b;
+  --card: #ffffff;
+  --card-foreground: #14231b;
+  --muted: #f1efe7;
+  --muted-foreground: #5b6a61;
+  --border: #e4e1d6;
+  --input: #d9d5c8;
+  --ring: #1f6b47;
+
+  --primary: #1f6b47;         /* deep green */
+  --primary-foreground: #ffffff;
+  --primary-soft: #e3f1e9;
+
+  --accent: #f08a1c;          /* saffron */
+  --accent-foreground: #241300;
+  --accent-soft: #fff1df;
+
+  --success: #1f8a4c;
+  --warning: #b45309;
+  --danger: #c2410c;
+  --danger-foreground: #ffffff;
+
+  --radius: 1rem;
+}
+
+.dark {
+  --background: #0e1612;
+  --foreground: #eaf2ec;
+  --card: #15201a;
+  --card-foreground: #eaf2ec;
+  --muted: #1c2922;
+  --muted-foreground: #9fb3a6;
+  --border: #26352c;
+  --input: #2f4136;
+  --ring: #5fc08f;
+
+  --primary: #3fa874;
+  --primary-foreground: #04140b;
+  --primary-soft: #183326;
+
+  --accent: #f59e3a;
+  --accent-foreground: #1f1000;
+  --accent-soft: #33220f;
+
+  --success: #4ccf86;
+  --warning: #f2b45a;
+  --danger: #f4793e;
+  --danger-foreground: #1a0700;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+
+  --radius-sm: calc(var(--radius) - 0.5rem);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.5rem);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tabular numbers for prices and counters so they don't jiggle when ticking. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
